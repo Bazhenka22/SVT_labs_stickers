@@ -19,11 +19,12 @@ class StickerListState extends State<StickerList> {
 
   Future<void> onCategoryTap(StickerCategory category) async {
     await StickerState().onCategoryTap(category);
-    if (mounted) setState(() {});
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    StickerScope.watch(context);
+    return Scaffold(
         appBar: _appBar(context),
         body: Padding(
           padding: const EdgeInsets.all(20),
@@ -74,6 +75,7 @@ class StickerListState extends State<StickerList> {
           ),
         ),
       );
+  }
 
   PreferredSizeWidget _appBar(BuildContext context) {
     return AppBar(

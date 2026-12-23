@@ -15,10 +15,11 @@ class FavoriteScreen extends StatefulWidget {
 class FavoriteScreenState extends State<FavoriteScreen> {
   List<Sticker> get favoriteItems => StickerState().favorite;
 
-  void update() { if (mounted) setState(() {}); }
+
 
   @override
   Widget build(BuildContext context) {
+    StickerScope.watch(context);
     return Scaffold(
       appBar: _appBar(context),
       body: EmptyWrapper(
