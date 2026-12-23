@@ -16,20 +16,19 @@ class StickerDetail extends StatefulWidget {
 }
 
 class StickerDetailState extends State<StickerDetail> {
-  Sticker get sticker => widget.sticker;
+  Sticker get sticker => StickerState().stickerById(widget.sticker.id);
 
   Future<void> onIncreaseQuantityTap() async {
     await StickerState().onIncreaseQuantityTap(sticker);
-    if (mounted) setState(() {});
   }
 
   Future<void> onDecreaseQuantityTap() async {
     await StickerState().onDecreaseQuantityTap(sticker);
-    if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    StickerScope.watch(context);
     return Scaffold(
       appBar: _appBar(context),
       body: Center(child: Image.asset(sticker.image, scale: 2)),
@@ -59,7 +58,7 @@ class StickerDetailState extends State<StickerDetail> {
       backgroundColor: AppColor.accent,
       onPressed: () async {
         await StickerState().onAddRemoveFavoriteTap(sticker);
-        if (mounted) setState(() {});
+    
       },
       child: sticker.isFavorite ? const Icon(AppIcon.heart) : const Icon(AppIcon.outlinedHeart),
     );

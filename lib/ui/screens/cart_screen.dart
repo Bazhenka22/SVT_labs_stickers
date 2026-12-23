@@ -17,20 +17,18 @@ class CartScreenState extends State<CartScreen> {
   List<Sticker> get cartItems => StickerState().cart;
   double get taxes => cartItems.isEmpty ? 0.0 : 5.0;
 
-  void update() { if (mounted) setState(() {}); }
 
   Future<void> onIncreaseQuantityTap(Sticker sticker) async {
     await StickerState().onIncreaseQuantityTap(sticker);
-    update();
   }
 
   Future<void> onDecreaseQuantityTap(Sticker sticker) async {
     await StickerState().onDecreaseQuantityTap(sticker);
-    update();
   }
 
   @override
   Widget build(BuildContext context) {
+    StickerScope.watch(context);
     return Scaffold(
       appBar: _appBar(context),
       body: EmptyWrapper(
